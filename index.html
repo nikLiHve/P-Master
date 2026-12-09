@@ -111,10 +111,11 @@ save:'<rect x="-.9" y="-.9" width="1.8" height="1.8"/><rect x="-.4" y="-.9" widt
 play:'<path d="M-.55-.8V.8L.85 0Z" fill="currentColor"/>',check:'<path d="M-.8 0L-.2.6L.8-.6"/>',x:'<path d="M-.7-.7L.7.7M-.7.7L.7-.7"/>',arrow:'<path d="M-.9 0H.9M.2-.7L.9 0L.2.7"/>'};
 const ic=(n,s=16)=>`<svg width="${s}" height="${s}" viewBox="-1.15 -1.15 2.3 2.3" fill="none" stroke="currentColor" stroke-width=".19" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
 const btn=(t,i,k='',a='')=>`<button class="btn ${k}" ${a}>${i?ic(i):''}${t}</button>`;
-const MODES={'Эконом':.9,'Стандарт':1,'Срочный выезд':1.5},GROUPS={pc:'ПК',laptop:'Ноутбук',both:'ПК и ноутбук'};
+const MODES={'Эконом':.9,'Стандарт':1,'Срочный выезд':1.5},GROUPS={pc:'ПК',laptop:'Ноутбук',tv:'Телевизор',router:'Wi-Fi роутеры',lan:'Сеть по кабелю (LAN)',cable:'Подключение по кабелю',both:'ПК и ноутбук'};
 const BEEPS=[["1 короткий","s","POST пройден (UEFI-платы) / сбой регенерации ОЗУ (очень старые AMI)"],["2 коротких","ss","Ошибка чётности ОЗУ"],["3 коротких","sss","Ошибка первых 64 КБ ОЗУ — переустановить / заменить планку"],["4 коротких","ssss","Сбой системного таймера"],["5 коротких","sssss","Ошибка процессора"],["6 коротких","ssssss","Контроллер клавиатуры (вентиль A20)"],["7 коротких","sssssss","Исключение виртуального режима процессора"],["8 коротких","ssssssss","Ошибка видеопамяти — видеокарта"],["9 коротких","sssssssss","Ошибка контрольной суммы BIOS"],["10 коротких","ssssssssss","Ошибка записи в CMOS"],["11 коротких","sssssssssss","Ошибка кэш-памяти"],["1 длинный + 3 коротких","lsss","Ошибка памяти (ОЗУ)"],["1 длинный + 8 коротких","lssssssss","Ошибка видеосистемы"],["Непрерывный сигнал","L","Чаще всего питание или ОЗУ"]];
 let S;try{S=JSON.parse(localStorage.getItem('pch1'))}catch(e){}
-if(!S||!S.cards)S={cards:SEED.cards,cats:SEED.cats,orders:[],set:{},seq:0,order:null};
+if(!S||!S.cards)S={cards:SEED.cards,cats:SEED.cats,orders:[],set:{},seq:0,order:null,ver:SEED.ver};
+if(S.ver!=SEED.ver){const ids=new Set(S.cards.map(c=>c.id));SEED.cards.forEach(c=>{if(!ids.has(c.id))S.cards.push(c)});for(const g in SEED.cats){S.cats[g]=S.cats[g]||[];SEED.cats[g].forEach(n=>{if(!S.cats[g].includes(n))S.cats[g].push(n)})}S.ver=SEED.ver}
 const save=()=>{S.order=O;try{localStorage.setItem('pch1',JSON.stringify(S))}catch(e){alert('Память устройства заполнена — сделайте экспорт в Настройках')}};
 const newOrder=()=>({id:null,created:null,client:'',phone:'',device:'',address:'',warranty:S.set.warranty||'30 дней на выполненные работы',notes:'',mode:'Стандарт',checks:{},extra:[]});
 let O=S.order||newOrder(),SEC='work',SEL=null,Q='',OPEN=new Set(),SELO=null,PF='price';
@@ -135,7 +136,7 @@ function show(k){SEC=k;document.querySelectorAll('.nb').forEach(b=>b.classList.t
 function status(){$('#sb').textContent=`Карточек: ${S.cards.length}   ·   Заказов: ${S.orders.length}   ·   Данные хранятся на этом устройстве`}
 // ---------- работа
 function treeHTML(){const w=Q.toLowerCase().split(/\s+/).filter(Boolean);let h='';
- for(const g of['pc','laptop']){h+=`<div class="tg">${GROUPS[g]}</div>`;
+ for(const g of['pc','laptop','tv','router','lan','cable']){h+=`<div class="tg">${GROUPS[g]}</div>`;
   for(const cat of catsOf(g)){const cs=S.cards.filter(c=>(c.group==g||c.group=='both')&&c.category==cat&&match(c,w));if(w.length&&!cs.length)continue;
    const k=g+'|'+cat,op=w.length||OPEN.has(k);h+=`<div class="tc" data-k="${esc(k)}"><span class="ar">${op?'▾':'▸'}</span>${esc(cat)}  (${cs.length})</div>`;
    if(op)h+=cs.map(c=>`<div class="tk${c.id==SEL?' sel':''}" data-id="${c.id}">${esc(c.title)}</div>`).join('')}}return h}
