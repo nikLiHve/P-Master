@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Помощник мастера</title>
+<meta name="theme-color" content="#181818">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Мастер">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#181818;--p:#242424;--p2:#2d2d2d;--b:#333;--h:#383838;--a:#2B6CB0;--ah:#3182CE;--t:#E0E0E0;--m:#9E9E9E;--d:#B83A3A;--dbg:#4A2626;--dh:#6B2F2F;--ok:#4CAF7A;--w:#E0B04A;--wbg:#2F2A1A;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--t);font:13.5px/1.35 "Segoe UI",system-ui,-apple-system,sans-serif;overscroll-behavior:none}
+#app{display:flex;flex-direction:column;height:100%;padding-top:env(safe-area-inset-top)}
+svg{display:block;flex:none}
+.top{height:48px;background:var(--p);display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--b);flex:none}
+.logo{width:26px;height:26px;border-radius:6px;background:var(--a);display:flex;align-items:center;justify-content:center;color:#fff}
+.top b{font-size:14.5px;white-space:nowrap}
+.sw{flex:1;display:flex;align-items:center;gap:6px;max-width:560px;margin-left:18px;color:var(--m)}
+input,textarea,select{background:var(--p2);color:var(--t);border:1px solid var(--b);border-radius:0;font:inherit;font-size:16px;padding:5px 7px;width:100%;outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--a)}
+textarea{resize:vertical}
+.chip{font-size:12px;font-weight:700;padding:3px 10px;background:#1f3a2c;color:var(--ok);white-space:nowrap}
+.body{flex:1;display:flex;min-height:0}
+nav{width:62px;background:var(--p);border-right:1px solid var(--b);flex:none}
+.nb{height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--m);font-size:10.7px;position:relative;cursor:pointer}
+.nb:hover{background:var(--h);color:var(--t)}.nb.on{background:var(--p2);color:#fff}
+.nb.on:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--ah)}
+main{flex:1;min-width:0;min-height:0;padding:8px;display:flex;flex-direction:column;overflow:hidden}.work,.sec{flex:1;min-height:0}
+.pn{background:var(--p);border:1px solid var(--b)}
+#insp{width:332px;margin:8px 8px 8px 0;overflow:auto;padding-bottom:12px;flex:none}
+.sb{height:24px;background:var(--p);color:var(--m);font-size:10.7px;padding:4px 12px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 15px;border:0;border-radius:7px;background:var(--p2);color:var(--t);font:inherit;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--h)}.btn.primary{background:var(--a);color:#fff}.btn.primary:hover{background:var(--ah)}
+.btn.danger{background:var(--dbg);color:#F2B8B8}.btn.danger:hover{background:var(--dh)}
+.btn.ghost{background:transparent}.btn.ghost:hover{background:var(--h)}.btn.sq{width:34px;padding:0}
+.btn.w{width:100%}
+.lb{color:var(--m);font-size:12px;font-weight:700;letter-spacing:.02em}
+.work{display:flex;gap:8px}
+.left{width:330px;display:flex;flex-direction:column;flex:none}
+.right{flex:1;overflow:auto;min-width:0}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 6px}
+#tree{overflow:auto;flex:1;border-top:1px solid var(--b)}
+.tg{font-weight:700;padding:7px 10px}.tc{padding:6px 10px 6px 20px;cursor:pointer}.tc:hover,.tk:hover{background:var(--h)}
+.tk{padding:6px 10px 6px 42px;color:var(--m);cursor:pointer}.tk.sel{background:var(--a);color:#fff}
+.ar{display:inline-block;width:16px;color:var(--m)}
+.cp{padding:18px 22px 24px}
+.cp h1{margin:0;font-size:21px}.crumb{color:var(--m);font-size:12px;margin-top:2px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.tg2{background:var(--p2);color:var(--m);font-size:10.7px;padding:1px 7px}
+.sym{background:var(--p2);border-left:3px solid var(--a);color:var(--m);padding:8px 10px;margin-top:14px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:8px 8px 8px 0;border-bottom:1px solid var(--b);cursor:pointer}
+.box{width:20px;height:20px;border-radius:4px;background:var(--p2);border:1px solid var(--b);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:1px;flex:none}
+.step.on .box{background:var(--a);border-color:var(--a)}.step.on .tx{color:var(--m)}
+.tx{flex:1}.pr{background:var(--p2);color:var(--w);font-weight:700;font-size:12px;padding:1px 7px;white-space:nowrap}
+.tip{background:var(--wbg);border:1px solid #4a4020;color:var(--w);padding:10px 12px;margin-top:16px}
+.tbar{display:flex;gap:6px;align-items:flex-start;margin-bottom:2px}
+.hl{height:1px;background:var(--b)}
+.ip{padding:0 12px}.fr{display:grid;grid-template-columns:76px 1fr;gap:6px;align-items:center;margin:6px 0}.fr span{color:var(--m);font-size:12px}
+#works{max-height:150px;overflow:auto}
+.wr{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12px}.wr .n{flex:1}.wr .pp{color:var(--w);font-weight:700}
+.tot{font-size:22.5px;font-weight:700}
+.sec{overflow:auto}.sec h2{margin:0 0 8px;font-size:19px}
+table{width:100%;border-collapse:collapse}th{background:var(--p2);color:var(--m);text-align:left;font-size:12px;padding:6px 8px;position:sticky;top:0}
+td{padding:6px 8px;border-bottom:1px solid var(--b)}tr.sel td{background:var(--a);color:#fff}tbody tr{cursor:pointer}.r{text-align:right;white-space:nowrap}
+.tw{overflow:auto;max-height:calc(100% - 90px)}
+.bp{display:flex;align-items:center;gap:10px;background:var(--p);border:1px solid var(--b);padding:8px 10px;margin:6px 8px 0 0}
+.bp b{width:210px}.bp span{color:var(--m)}
+.sc{margin:16px 8px 0 0}.sc>.pn{padding:12px 14px;display:grid;grid-template-columns:200px 1fr;gap:8px;align-items:center}
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px;z-index:50;overflow:auto}
+.dlg{background:var(--bg);border:1px solid var(--b);padding:16px 18px;width:100%;max-width:560px}
+.dlg h3{margin:0 0 8px}.dlg label{display:block;color:var(--m);font-size:12px;font-weight:700;margin:10px 0 4px}
+.err{color:var(--d);min-height:16px;font-size:12px;margin-top:6px}.bf{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+#print{display:none}
+@media print{body.prn{background:#fff}body.prn>#app{display:none}body.prn #print{display:block;background:#fff;color:#111}}
+#sheet{display:none}
+@media(max-width:899px){
+ .sw{margin-left:4px}.top b{display:none}.sb{display:none}
+ .body{flex-direction:column}
+ nav{order:2;width:100%;display:flex;border-right:0;border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom)}
+ .nb{flex:1;height:54px;gap:3px}.nb.on:before{left:20%;right:20%;top:0;bottom:auto;width:auto;height:3px}
+ main{padding:6px}
+ .left{width:100%}.work.co .left,.work:not(.co) .right{display:none}
+ #insp{position:fixed;left:0;right:0;bottom:0;width:auto;margin:0;max-height:82%;z-index:30;transform:translateY(110%);transition:transform .2s;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+ #insp.open{transform:none}
+ #sheet{display:flex;justify-content:space-between;align-items:center;background:var(--p);border-top:1px solid var(--b);padding:9px 14px;cursor:pointer;order:1;font-weight:700}
+ .cp{padding:14px}.sc>.pn{grid-template-columns:1fr}.bp{flex-wrap:wrap}.bp b{width:100%}
+}
+@media(min-width:900px){.back{display:none}}
+</style></head><body>
+<div id="app">
+ <div class="top"><div class="logo" id="lg"></div><b>Помощник мастера</b>
+  <div class="sw"><span id="si"></span><input id="q" placeholder="Поиск по карточкам" autocomplete="off"></div>
+  <span class="chip">ОФЛАЙН</span></div>
+ <div class="body"><nav id="nav"></nav><main id="main"></main><div id="insp" class="pn"></div><div id="sheet"><span>Заказ</span><span id="shT"></span></div></div>
+ <div class="sb" id="sb"></div>
+</div>
+<div id="print"></div>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>Math.round(+n||0).toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
+const P={list:'<circle cx="-.85" cy="-.65" r=".14" fill="currentColor"/><circle cx="-.85" cy="0" r=".14" fill="currentColor"/><circle cx="-.85" cy=".65" r=".14" fill="currentColor"/><path d="M-.4-.65H1M-.4 0H1M-.4.65H1"/>',
+calc:'<rect x="-.75" y="-1" width="1.5" height="2"/><path d="M-.4-.55H.4"/><g fill="currentColor"><circle cx="-.3" cy=".1" r=".14"/><circle cx=".3" cy=".1" r=".14"/><circle cx="-.3" cy=".6" r=".14"/><circle cx=".3" cy=".6" r=".14"/></g>',
+clock:'<circle r="1"/><path d="M0-.55V0L.45.3"/>',speaker:'<path d="M-1-.35H-.4L.2-.8V.8L-.4.35H-1Z"/><path d="M.5-.45Q.95 0 .5.45"/>',
+gear:'<circle r=".45"/><path d="M.72 0H1M.51.51L.71.71M0 .72V1M-.51.51L-.71.71M-.72 0H-1M-.51-.51L-.71-.71M0-.72V-1M.51-.51L.71-.71"/>',
+plus:'<path d="M-.8 0H.8M0-.8V.8"/>',edit:'<path d="M-.85.85V.4L.5-.95L.95-.5L-.4.85Z"/>',trash:'<path d="M-.9-.5H.9M-.3-.5V-.9H.3V-.5M-.65-.5L-.5.9H.5L.65-.5"/>',
+search:'<circle cx="-.3" cy="-.3" r=".6"/><path d="M.25.25L.95.95"/>',doc:'<path d="M-.7-1H.2L.7-.5V1H-.7ZM-.3 0H.3M-.3.45H.3"/>',
+save:'<rect x="-.9" y="-.9" width="1.8" height="1.8"/><rect x="-.4" y="-.9" width=".8" height=".7"/><rect x="-.5" y=".1" width="1" height=".8"/>',
+play:'<path d="M-.55-.8V.8L.85 0Z" fill="currentColor"/>',check:'<path d="M-.8 0L-.2.6L.8-.6"/>',x:'<path d="M-.7-.7L.7.7M-.7.7L.7-.7"/>',arrow:'<path d="M-.9 0H.9M.2-.7L.9 0L.2.7"/>'};
+const ic=(n,s=16)=>`<svg width="${s}" height="${s}" viewBox="-1.15 -1.15 2.3 2.3" fill="none" stroke="currentColor" stroke-width=".19" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const btn=(t,i,k='',a='')=>`<button class="btn ${k}" ${a}>${i?ic(i):''}${t}</button>`;
+const MODES={'Эконом':.9,'Стандарт':1,'Срочный выезд':1.5},GROUPS={pc:'ПК',laptop:'Ноутбук',both:'ПК и ноутбук'};
+const BEEPS=[["1 короткий","s","POST пройден (UEFI-платы) / сбой регенерации ОЗУ (очень старые AMI)"],["2 коротких","ss","Ошибка чётности ОЗУ"],["3 коротких","sss","Ошибка первых 64 КБ ОЗУ — переустановить / заменить планку"],["4 коротких","ssss","Сбой системного таймера"],["5 коротких","sssss","Ошибка процессора"],["6 коротких","ssssss","Контроллер клавиатуры (вентиль A20)"],["7 коротких","sssssss","Исключение виртуального режима процессора"],["8 коротких","ssssssss","Ошибка видеопамяти — видеокарта"],["9 коротких","sssssssss","Ошибка контрольной суммы BIOS"],["10 коротких","ssssssssss","Ошибка записи в CMOS"],["11 коротких","sssssssssss","Ошибка кэш-памяти"],["1 длинный + 3 коротких","lsss","Ошибка памяти (ОЗУ)"],["1 длинный + 8 коротких","lssssssss","Ошибка видеосистемы"],["Непрерывный сигнал","L","Чаще всего питание или ОЗУ"]];
+let S;try{S=JSON.parse(localStorage.getItem('pch1'))}catch(e){}
+if(!S||!S.cards)S={cards:SEED.cards,cats:SEED.cats,orders:[],set:{},seq:0,order:null};
+const save=()=>{S.order=O;try{localStorage.setItem('pch1',JSON.stringify(S))}catch(e){alert('Память устройства заполнена — сделайте экспорт в Настройках')}};
+const newOrder=()=>({id:null,created:null,client:'',phone:'',device:'',address:'',warranty:S.set.warranty||'30 дней на выполненные работы',notes:'',mode:'Стандарт',checks:{},extra:[]});
+let O=S.order||newOrder(),SEC='work',SEL=null,Q='',OPEN=new Set(),SELO=null,PF='price';
+const coef=m=>{const v=parseFloat(String(S.set['coef_'+m]??MODES[m]).replace(',','.'));return isNaN(v)?MODES[m]:v};
+function totals(o){const c=o.coef||coef(o.mode),works=Object.values(o.checks).filter(v=>v.price>0).map(v=>[v.name||v.text,v.price]);
+ const wt=works.reduce((a,[,p])=>a+Math.round(p*c),0),et=o.extra.reduce((a,e)=>a+Math.round(e.price*(e.qty||1)),0);return{coef:c,works,wt,et,total:wt+et}}
+const card=id=>S.cards.find(c=>c.id==id);
+const catsOf=g=>{const n=[...(S.cats[g]||[])];S.cards.forEach(c=>{if((c.group==g||c.group=='both')&&!n.includes(c.category))n.push(c.category)});return n};
+const match=(c,w)=>{const h=[c.title,c.category,c.symptoms,c.tip,c.tags.join(' '),c.steps.map(s=>s.t).join(' ')].join(' ').toLowerCase();return w.every(x=>h.includes(x))};
+// ---------- каркас
+$('#lg').innerHTML=ic('list',16);$('#si').innerHTML=ic('search',16);
+const NAVS=[['work','list','Работа'],['price','calc','Прайс'],['orders','clock','Заказы'],['beeps','speaker','Сигналы'],['settings','gear','Настройки']];
+$('#nav').innerHTML=NAVS.map(([k,i,l])=>`<div class="nb" data-k="${k}">${ic(i,18)}<span>${l}</span></div>`).join('');
+$('#nav').onclick=e=>{const b=e.target.closest('.nb');if(b)show(b.dataset.k)};
+$('#q').oninput=e=>{Q=e.target.value;if(SEC!='work')show('work');else{$('#tree').innerHTML=treeHTML()}};
+$('#sheet').onclick=()=>$('#insp').classList.toggle('open');
+function show(k){SEC=k;document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.k==k));$('#insp').classList.remove('open');$('#main').innerHTML=VIEWS[k]();AFTER[k]?.();status()}
+function status(){$('#sb').textContent=`Карточек: ${S.cards.length}   ·   Заказов: ${S.orders.length}   ·   Данные хранятся на этом устройстве`}
+// ---------- работа
+function treeHTML(){const w=Q.toLowerCase().split(/\s+/).filter(Boolean);let h='';
+ for(const g of['pc','laptop']){h+=`<div class="tg">${GROUPS[g]}</div>`;
+  for(const cat of catsOf(g)){const cs=S.cards.filter(c=>(c.group==g||c.group=='both')&&c.category==cat&&match(c,w));if(w.length&&!cs.length)continue;
+   const k=g+'|'+cat,op=w.length||OPEN.has(k);h+=`<div class="tc" data-k="${esc(k)}"><span class="ar">${op?'▾':'▸'}</span>${esc(cat)}  (${cs.length})</div>`;
+   if(op)h+=cs.map(c=>`<div class="tk${c.id==SEL?' sel':''}" data-id="${c.id}">${esc(c.title)}</div>`).join('')}}return h}
+const skey=(c,s)=>c.id+'\t'+s.t;
+function cardHTML(){const c=card(SEL);if(!c)return`<div class="cp"><h1>Выберите карточку</h1><p style="color:var(--m);white-space:pre-line;margin-top:12px">Отмечайте выполненные шаги — работы с ценой автоматически попадают в заказ.\n\n•  Поиск сверху работает по всем карточкам сразу при вводе\n•  «Не помогло →» ведёт к следующей карточке цепочки диагностики\n•  Цены на шаги настраиваются в разделе «Прайс»</p></div>`;
+ const nx=c.next&&card(c.next);
+ return`<div class="cp"><div class="back" style="margin-bottom:10px">${btn('К списку','arrow','ghost','id="bk"')}</div>
+ <div class="tbar"><h1 style="flex:1">${esc(c.title)}</h1>${btn('Изменить','edit','','id="ce"')}${btn('','trash','danger sq','id="cd"')}</div>
+ <div class="crumb">${GROUPS[c.group]}  ›  ${esc(c.category)}</div>
+ ${c.tags.length?`<div class="tags">${c.tags.map(t=>`<span class="tg2">${esc(t)}</span>`).join('')}</div>`:''}
+ ${c.symptoms?`<div class="sym">${esc(c.symptoms)}</div>`:''}
+ <div style="display:flex;justify-content:space-between;margin:18px 0 4px"><span class="lb">ШАГИ</span><span id="prog" style="color:var(--m);font-size:12px"></span></div><div class="hl"></div>
+ ${c.steps.map((s,i)=>`<div class="step${O.checks[skey(c,s)]?' on':''}" data-i="${i}"><div class="box">${O.checks[skey(c,s)]?ic('check',13):''}</div><div class="tx">${i+1}.  ${esc(s.t)}</div>${s.p?`<span class="pr">${money(s.p)}</span>`:''}</div>`).join('')}
+ ${c.tip?`<div class="tip">${esc(c.tip)}</div>`:''}
+ ${nx?`<div style="margin-top:18px">${btn('Не помогло →  '+esc(nx.title.length<62?nx.title:nx.title.slice(0,59)+'…'),'arrow','primary w','id="cn" style="height:38px"')}</div>`:''}</div>`}
+function prog(){const c=card(SEL),p=$('#prog');if(c&&p)p.textContent=`выполнено ${c.steps.filter(s=>O.checks[skey(c,s)]).length} из ${c.steps.length}`}
+function drawCard(){$('#cardhost').innerHTML=cardHTML();prog();const w=$('.work');w&&w.classList.toggle('co',!!SEL);$('#cardhost').scrollTop=0}
+function treeSel(){$('#tree').innerHTML=treeHTML()}
+const VIEWS={
+work:()=>`<div class="work${SEL?' co':''}"><div class="pn left"><div class="hd"><span class="lb">КАРТОЧКИ</span><span>${btn('Карточка','plus','ghost','id="nc" style="height:26px"')}${btn('Папка','plus','ghost','id="nf" style="height:26px"')}</span></div><div id="tree">${treeHTML()}</div></div><div class="pn right" id="cardhost"></div></div>`,
+price:()=>`<div class="sec"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Прайс-лист: цены на шаги</h2><select id="pf" style="width:auto"><option value="price"${PF=='price'?' selected':''}>Только с ценой</option><option value="all"${PF=='all'?' selected':''}>Все шаги</option></select></div><div class="pn tw"><table><thead><tr><th>Услуга / шаг</th><th>Карточка</th><th class="r">Цена</th></tr></thead><tbody id="ptb"></tbody></table></div><p style="color:var(--m);font-size:12px">Нажмите строку — изменить цену и название услуги (оно печатается в акте). Тарифы — в «Настройках».</p></div>`,
+orders:()=>`<div class="sec"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px"><h2 style="margin:0">История заказов</h2><input id="oq" placeholder="поиск" style="max-width:200px"></div><div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">${btn('Открыть в заказе','edit','primary','id="oo"')}${btn('Акт PDF','doc','','id="oa"')}${btn('Удалить','trash','danger','id="od"')}</div><div class="pn tw" style="max-height:48%"><table><thead><tr><th>№</th><th>Дата</th><th>Клиент</th><th>Устройство</th><th class="r">Сумма</th></tr></thead><tbody id="otb"></tbody></table></div><pre id="odt" class="pn" style="padding:10px;white-space:pre-wrap;font:inherit;margin:8px 0 0;min-height:120px"></pre></div>`,
+beeps:()=>`<div class="sec"><h2>Звуковые сигналы BIOS (AMI)</h2><p style="color:var(--m);font-size:12px;margin:0 0 10px">Нажмите ▶, чтобы прослушать сигнал. Значения — классические AMI; у Award, Phoenix и разных плат могут отличаться — сверяйтесь с мануалом.</p>${BEEPS.map(([n,p,d])=>`<div class="bp">${btn('','play','primary sq','data-p="'+p+'"')}<b>${n}</b><span>${d}</span></div>`).join('')}</div>`,
+settings:()=>{const f=(l,k,d='')=>`<span style="color:var(--m);font-size:12px">${l}</span><input data-s="${k}" value="${esc(S.set[k]??d)}">`,sc=(t,b)=>`<div class="sc"><div class="lb" style="margin-bottom:5px">${t}</div><div class="pn">${b}</div></div>`;
+ return`<div class="sec"><h2>Настройки</h2>${sc('ПРОФИЛЬ МАСТЕРА (подставляется в каждый акт)',f('ФИО / ИП','master_name')+f('Реквизиты (ИНН, ОГРНИП)','master_extra')+f('Телефон','master_phone'))}${sc('ТАРИФЫ И ГАРАНТИЯ',Object.keys(MODES).map(n=>f(`Коэффициент «${n}»`,'coef_'+n,MODES[n])).join('')+f('Гарантия по умолчанию','warranty','30 дней на выполненные работы'))}${sc('РЕЗЕРВНАЯ КОПИЯ',`<div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap">${btn('Экспорт базы','save','primary','id="ex"')}${btn('Импорт из файла','folder','','id="im"')}<input type="file" id="imf" accept=".json" hidden></div><div style="grid-column:1/-1;color:var(--m);font-size:11px">Всё хранится на этом iPhone. Делайте экспорт после важных изменений — файл сохранится в «Файлы».</div>`)}<div style="margin:18px 0 24px">${btn('Сохранить настройки','save','primary','id="ss" style="height:36px"')}</div></div>`}};
+const AFTER={
+work(){drawCard();const T=$('#tree');
+ T.onclick=e=>{const k=e.target.closest('.tc'),c=e.target.closest('.tk');if(k){OPEN.has(k.dataset.k)?OPEN.delete(k.dataset.k):OPEN.add(k.dataset.k);treeSel()}else if(c){SEL=c.dataset.id;treeSel();drawCard()}};
+ $('#cardhost').onclick=e=>{const s=e.target.closest('.step'),c=card(SEL);if(!c)return;
+  if(s){const st=c.steps[+s.dataset.i],k=skey(c,st);if(O.checks[k])delete O.checks[k];else O.checks[k]={card:c.title,text:st.t,name:st.s||'',price:+st.p||0};
+   s.classList.toggle('on');s.querySelector('.box').innerHTML=O.checks[k]?ic('check',13):'';prog();refresh();save()}
+  else if(e.target.closest('#cn')){SEL=c.next;drawCard();treeSel();document.querySelector('.tk.sel')?.scrollIntoView({block:'nearest'})}
+  else if(e.target.closest('#bk')){SEL=null;drawCard()}
+  else if(e.target.closest('#ce'))editCard(c);else if(e.target.closest('#cd'))delCard(c)};
+ $('#nc').onclick=()=>editCard(null);$('#nf').onclick=newCat},
+price(){fillPrice();$('#pf').onchange=e=>{PF=e.target.value;fillPrice()};
+ $('#ptb').onclick=async e=>{const tr=e.target.closest('tr');if(!tr)return;const[id,i]=tr.dataset.k.split(':'),c=card(id),st=c.steps[+i];
+  const r=await form('Цена услуги',[{key:'s',label:'Название услуги (для акта)',value:st.s||''},{key:'p',label:'Цена, ₽',value:st.p||0,kind:'int'}]);if(r){st.s=r.s;st.p=r.p;save();fillPrice();refresh()}}},
+orders(){fillOrders();$('#oq').oninput=fillOrders;
+ $('#otb').onclick=e=>{const tr=e.target.closest('tr');if(tr){SELO=+tr.dataset.id;fillOrders()}};
+ $('#oo').onclick=()=>{const o=selOrder();if(!o)return alert('Выберите заказ.');O={...newOrder(),...JSON.parse(JSON.stringify(o))};save();setVars();refresh();show('work')};
+ $('#oa').onclick=()=>{const o=selOrder();o?act(o):alert('Выберите заказ.')};
+ $('#od').onclick=()=>{const o=selOrder();if(o&&confirm(`Удалить заказ № ${o.id}?`)){S.orders=S.orders.filter(x=>x.id!=o.id);if(O.id==o.id)O.id=null;SELO=null;save();setVars();fillOrders();status()}}},
+beeps(){let ctx;$('#main').onclick=async e=>{const b=e.target.closest('[data-p]');if(!b)return;ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();let t=ctx.currentTime+.05;
+ for(const ch of b.dataset.p){const d=ch=='L'?1.6:ch=='l'?.45:.15,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=900;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.2,t);o.start(t);o.stop(t+d);t+=d+.12}}},
+settings(){$('#ss').onclick=()=>{document.querySelectorAll('[data-s]').forEach(i=>S.set[i.dataset.s]=i.value.trim());for(const n in MODES)if(isNaN(parseFloat(S.set['coef_'+n].replace(',','.')))){alert(`Коэффициент «${n}»: нужно число`);return}save();setVars();refresh();alert('Сохранено')};
+ $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='pc-helper-'+new Date().toISOString().slice(0,10)+'.json';a.click()};
+ $('#im').onclick=()=>$('#imf').click();$('#imf').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!d.cards)throw 0;if(!confirm('Заменить все данные на этом устройстве данными из файла?'))return;S=d;O=S.order||newOrder();save();location.reload()}catch(x){alert('Не удалось прочитать файл')}}}};
+function fillPrice(){const rows=[];S.cards.forEach(c=>c.steps.forEach((s,i)=>{if(PF=='price'&&!s.p)return;rows.push(`<tr data-k="${c.id}:${i}"><td>${esc(s.s||(s.t.length<90?s.t:s.t.slice(0,87)+'…'))}</td><td>${esc(c.title)}</td><td class="r">${s.p?money(s.p):'—'}</td></tr>`)}));$('#ptb').innerHTML=rows.join('')}
+const selOrder=()=>S.orders.find(o=>o.id==SELO);
+function fillOrders(){const q=($('#oq').value||'').toLowerCase();$('#otb').innerHTML=[...S.orders].reverse().filter(o=>[o.client,o.phone,o.device].join(' ').toLowerCase().includes(q)).map(o=>`<tr data-id="${o.id}" class="${o.id==SELO?'sel':''}"><td>${o.id}</td><td>${esc(o.created)}</td><td>${esc(o.client||'—')}</td><td>${esc(o.device||'—')}</td><td class="r">${money(o.total)}</td></tr>`).join('');
+ const o=selOrder();if(!o){$('#odt').textContent='';return}const t=totals(o);
+ $('#odt').textContent=[`Заказ № ${o.id}  ·  ${o.created}`,`Клиент: ${o.client||'—'}   Тел.: ${o.phone||'—'}`,`Устройство: ${o.device||'—'}   Адрес: ${o.address||'—'}`,'','Работы:',...(t.works.map(([n,p])=>`  • ${n} — ${money(Math.round(p*t.coef))}`).concat(o.extra.map(e=>`  • ${e.name} × ${e.qty||1} — ${money(e.price*(e.qty||1))}`)).length?t.works.map(([n,p])=>`  • ${n} — ${money(Math.round(p*t.coef))}`).concat(o.extra.map(e=>`  • ${e.name} × ${e.qty||1} — ${money(e.price*(e.qty||1))}`)):['  —']),'',`ИТОГО: ${money(t.total)}   Гарантия: ${o.warranty||'—'}`,o.notes?'Заметки: '+o.notes:''].join('\n')}
+// ---------- формы
+function form(title,fields,ok='Сохранить'){return new Promise(res=>{const d=document.createElement('div');d.className='ov';
+ d.innerHTML=`<div class="dlg"><h3>${esc(title)}</h3>${fields.map(f=>`<label>${esc(f.label)}</label>`+(f.kind=='area'?`<textarea rows="${f.rows||3}" data-k="${f.key}">${esc(f.value)}</textarea>`:f.kind=='select'?`<select data-k="${f.key}">${f.options.map(([v,l])=>`<option value="${esc(v)}"${v==f.value?' selected':''}>${esc(l)}</option>`).join('')}</select>`:`<input data-k="${f.key}" value="${esc(f.value)}"${f.list?` list="dl${f.key}"`:''}>${f.list?`<datalist id="dl${f.key}">${f.list.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}`)).join('')}<div class="err"></div><div class="bf"><button class="btn" id="fc">Отмена</button><button class="btn primary" id="fo">${ok}</button></div></div>`;
+ document.body.appendChild(d);const done=v=>{d.remove();res(v)};d.querySelector('#fc').onclick=()=>done(null);
+ d.querySelector('#fo').onclick=()=>{const out={};for(const f of fields){let v=d.querySelector(`[data-k="${f.key}"]`).value.trim();if(f.kind=='int'){v=v?Math.round(parseFloat(v.replace(/\s/g,'').replace(',','.'))):0;if(isNaN(v)){d.querySelector('.err').textContent=`«${f.label}»: нужно число`;return}}
+  if(f.required&&!v){d.querySelector('.err').textContent='Заполните: '+f.label;return}out[f.key]=v}done(out)}})}
+async function editCard(c){const g=c?c.group:(SEL&&card(SEL)?card(SEL).group:'pc'),all=[...new Set([...catsOf('pc'),...catsOf('laptop')])];
+ const r=await form(c?'Редактирование карточки':'Новая карточка',[{key:'group',label:'Группа',kind:'select',value:g,options:Object.entries(GROUPS)},{key:'category',label:'Папка',value:c?c.category:'',list:all,required:true},{key:'title',label:'Название',value:c?c.title:'',required:true},{key:'symptoms',label:'Признаки',kind:'area',value:c?c.symptoms:''},
+  {key:'steps',label:'Шаги (по одному в строке; цена и услуга для акта:  текст | 1200 | Замена термопасты)',kind:'area',rows:8,value:c?c.steps.map(s=>s.t+(s.p||s.s?` | ${s.p||0}`+(s.s?` | ${s.s}`:''):'')).join('\n'):'',required:true},{key:'tip',label:'Совет',kind:'area',rows:2,value:c?c.tip:''},{key:'tags',label:'Метки (через запятую)',value:c?c.tags.join(', '):''},
+  {key:'next',label:'Если не помогло →',kind:'select',value:c?c.next:'',options:[['','— нет —'],...S.cards.filter(x=>!c||x.id!=c.id).map(x=>[x.id,`${GROUPS[x.group]} › ${x.category} › ${x.title}`])]}]);
+ if(!r)return;const steps=r.steps.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]).map(a=>({t:a[0],p:Math.round(parseFloat((a[1]||'0').replace(',','.')))||0,s:a[2]||''}));
+ const n={id:c?c.id:'u'+Date.now(),group:r.group,category:r.category,title:r.title,symptoms:r.symptoms,tip:r.tip,tags:r.tags.split(',').map(x=>x.trim()).filter(Boolean),next:r.next,steps};
+ if(c)Object.assign(c,n);else S.cards.push(n);for(const g2 of r.group=='both'?['pc','laptop']:[r.group])if(!(S.cats[g2]=S.cats[g2]||[]).includes(r.category))S.cats[g2].push(r.category);
+ SEL=n.id;save();OPEN.add(n.group=='both'?'pc|'+n.category:n.group+'|'+n.category);if(SEC=='work'){treeSel();drawCard()}status()}
+function delCard(c){if(!confirm(`Удалить карточку «${c.title}»?`))return;S.cards=S.cards.filter(x=>x.id!=c.id);S.cards.forEach(x=>{if(x.next==c.id)x.next=''});SEL=null;save();treeSel();drawCard();status()}
+async function newCat(){const r=await form('Новая папка',[{key:'group',label:'Группа',kind:'select',value:'pc',options:Object.entries(GROUPS)},{key:'name',label:'Название',value:'',required:true}],'Создать');if(!r)return;
+ for(const g of r.group=='both'?['pc','laptop']:[r.group])if(!catsOf(g).includes(r.name))(S.cats[g]=S.cats[g]||[]).push(r.name);save();treeSel()}
+// ---------- инспектор заказа
+$('#insp').innerHTML=`<div class="hd" style="padding:12px 12px 6px"><span class="lb">ЗАКАЗ</span><span id="olb" style="background:var(--p2);color:var(--m);font-size:10.7px;padding:1px 8px"></span></div><div class="ip">${[['client','Клиент'],['phone','Телефон'],['device','Устройство'],['address','Адрес']].map(([k,l])=>`<div class="fr"><span>${l}</span><input data-o="${k}"${k=='phone'?' type="tel"':''}></div>`).join('')}<div class="fr"><span>Тариф</span><select id="md">${Object.keys(MODES).map(m=>`<option>${m}</option>`).join('')}</select></div></div>
+<div class="hd" style="padding:12px 12px 4px"><span class="lb">РАБОТЫ И ПОЗИЦИИ</span>${btn('Позиция','plus','ghost','id="ax" style="height:24px"')}</div><div class="hl" style="margin:0 12px"></div><div class="ip" id="works"></div><div class="hl" style="margin:0 12px"></div>
+<div class="hd" style="padding:8px 12px 4px"><span class="lb">ИТОГО</span><span class="tot" id="tt"></span></div><div id="cl" style="color:var(--m);font-size:10.7px;text-align:right;padding:0 12px"></div>
+<div class="ip"><div class="lb" style="margin:8px 0 3px">РЕКОМЕНДАЦИИ / ЗАМЕТКИ</div><textarea rows="3" data-o="notes"></textarea><div class="fr" style="margin-top:8px"><span>Гарантия</span><input data-o="warranty"></div></div>
+<div class="ip" style="margin-top:14px">${btn('Акт PDF','doc','primary w','id="ap" style="height:36px"')}<div style="display:flex;gap:8px;margin-top:6px">${btn('Сохранить','save','','id="so" style="flex:1;height:32px"')}${btn('Новый','plus','','id="no" style="flex:1;height:32px"')}</div></div>`;
+$('#insp').oninput=e=>{const k=e.target.dataset.o;if(k){O[k]=e.target.value;save()}};
+$('#md').onchange=e=>{O.mode=e.target.value;delete O.coef;save();refresh()};
+$('#insp').onclick=async e=>{const x=e.target.closest('[data-x]');if(x){O.extra.splice(+x.dataset.x,1);save();refresh()}
+ else if(e.target.closest('#ax')){const r=await form('Дополнительная позиция',[{key:'name',label:'Название',value:'',required:true},{key:'price',label:'Цена, ₽',value:0,kind:'int'},{key:'qty',label:'Количество',value:1,kind:'int'}],'Добавить');if(r){O.extra.push({name:r.name,price:r.price,qty:Math.max(1,r.qty)});save();refresh()}}
+ else if(e.target.closest('#so'))saveOrder(true);else if(e.target.closest('#ap')){if(saveOrder())act(O)}
+ else if(e.target.closest('#no')){if(hasContent()){const a=confirm('Сохранить текущий заказ перед созданием нового?\nОК — сохранить, Отмена — не сохранять');if(a&&!saveOrder())return}O=newOrder();save();setVars();refresh();if(SEC=='work')drawCard()}};
+function setVars(){document.querySelectorAll('[data-o]').forEach(i=>i.value=O[i.dataset.o]||'');$('#md').value=O.mode;const l=$('#olb');l.textContent=O.id?'№ '+O.id:'новый';l.style.color=O.id?'var(--t)':'var(--m)'}
+function refresh(){const t=totals(O),w=t.works.map(([n,p])=>`<div class="wr"><span class="n">${esc(n)}</span><span class="pp">${money(Math.round(p*t.coef))}</span></div>`).join('')+O.extra.map((e,i)=>`<div class="wr"><span class="n">${esc(e.name)}${e.qty!=1?' × '+e.qty:''}</span><span class="pp">${money(e.price*(e.qty||1))}</span><button class="btn ghost" data-x="${i}" style="width:22px;height:22px;padding:0">${ic('x',12)}</button></div>`).join('');
+ const dg=Object.values(O.checks).filter(v=>!v.price).length;
+ $('#works').innerHTML=w||`<div style="color:var(--m);font-size:12px;padding:8px 0">Отметьте шаги с ценой в карточке —<br>они появятся здесь.</div>`;if(dg)$('#works').innerHTML+=`<div style="color:var(--m);font-size:10.7px;margin-top:6px">Проведено проверок без стоимости: ${dg}</div>`;
+ $('#tt').textContent=money(t.total);$('#shT').textContent=money(t.total);$('#cl').textContent=t.coef!=1?`тариф «${O.mode}» ×${t.coef} к работам`:''}
+const hasContent=()=>!!(O.client.trim()||Object.keys(O.checks).length||O.extra.length);
+function saveOrder(msg){if(!hasContent()){alert('Заказ пуст: укажите клиента или отметьте работы.');return false}const t=totals(O);O.coef=t.coef;
+ if(!O.id){O.id=++S.seq;const n=new Date(),p=x=>String(x).padStart(2,'0');O.created=`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())} ${p(n.getHours())}:${p(n.getMinutes())}`}
+ const o=JSON.parse(JSON.stringify(O));o.total=t.total;const i=S.orders.findIndex(x=>x.id==O.id);i<0?S.orders.push(o):S.orders[i]=o;save();setVars();status();return true}
+// ---------- акт (печать → «Сохранить в Файлы» / PDF)
+function act(o){const t=totals(o),s=S.set,c=t.coef,rows=t.works.map(([n,p])=>[n,1,Math.round(p*c),Math.round(p*c)]).concat(o.extra.map(e=>[e.name,e.qty||1,e.price,e.price*(e.qty||1)])),
+ diag=Object.values(o.checks).filter(v=>!v.price).map(v=>v.text.length<=110?v.text:v.text.slice(0,107)+'…').slice(0,20),[y,m,d]=(o.created||'').slice(0,10).split('-'),dt=y?`${d}.${m}.${y}`:new Date().toLocaleDateString('ru-RU');
+ $('#print').innerHTML=`<div style="font:14px 'Segoe UI',Arial,sans-serif;padding:24px;max-width:780px;margin:auto"><b style="font-size:16px">${esc(s.master_name||'Исполнитель')}</b><div style="color:#555;font-size:12px">${esc(s.master_extra||'')} ${s.master_phone?'Тел.: '+esc(s.master_phone):''}</div>
+ <h1 style="font-size:20px;margin:16px 0 8px">АКТ ВЫПОЛНЕННЫХ РАБОТ № ${o.id||'—'} от ${dt}</h1><p>Заказчик: ${esc(o.client||'—')}<br>Телефон: ${esc(o.phone||'—')}<br>Адрес: ${esc(o.address||'—')}<br>Устройство: ${esc(o.device||'—')}</p>
+ <table style="border-collapse:collapse;width:100%"><tr>${['№','Наименование','Кол-во','Цена','Сумма'].map(h=>`<th style="border:1px solid #bbb;background:#eee;color:#111;padding:5px 8px;position:static">${h}</th>`).join('')}</tr>${(rows.length?rows:[['Диагностика / консультация','','','0']]).map((r,i)=>`<tr>${[rows.length?i+1:'—',esc(r[0]),r[1],r[2]!==''?money(r[2]):'',money(r[3])].map((x,j)=>`<td style="border:1px solid #bbb;padding:5px 8px;color:#111;${j>2?'text-align:right':''}">${x}</td>`).join('')}</tr>`).join('')}<tr><td colspan="4" style="text-align:right;padding:6px 8px"><b>ИТОГО:</b></td><td style="text-align:right;padding:6px 8px"><b>${money(t.total)}</b></td></tr></table>
+ ${c!=1?`<p style="color:#555;font-size:12px">Тариф: ${esc(o.mode)} (коэффициент ×${c} к стоимости работ).</p>`:''}${diag.length?`<h3>Проведённые проверки</h3><ul style="color:#555;font-size:12px">${diag.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${o.notes?`<h3>Рекомендации и замечания мастера</h3><p>${esc(o.notes)}</p>`:''}
+ <h3>Гарантия</h3><p>${esc(o.warranty||'Согласно договорённости сторон.')}</p><p style="color:#555;font-size:12px">Работы выполнены в полном объёме. Заказчик претензий по объёму, качеству и срокам не имеет.</p><div style="display:flex;justify-content:space-between;margin-top:50px"><div>Исполнитель: ______________</div><div>Заказчик: ______________</div></div></div>`;
+ document.body.classList.add('prn');setTimeout(()=>window.print(),50)}
+window.onafterprint=()=>document.body.classList.remove('prn');
+// ---------- запуск
+setVars();refresh();show('work');
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
